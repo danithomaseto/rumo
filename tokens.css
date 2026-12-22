@@ -1,0 +1,225 @@
+/* =========================================================
+   Rumo v4: tokens do design system
+   Especificação: docs/02-design-system.md
+
+   Regra: nenhuma cor, tamanho de fonte, espaçamento ou raio
+   fora daqui (PROMPT-MASTER 19.5). Precisou de um valor novo?
+   Ele entra como token, com motivo em docs/DECISOES.md.
+
+   Contraste validado por scripts/contraste.mjs (falha se algum
+   par de texto ficar abaixo de 4,5:1).
+   ========================================================= */
+
+/* ---------- Tema escuro (padrão) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Superfícies: do fundo para a frente */
+  --bg-canvas: #0E0E0F;
+  --bg-surface-1: #151517;   /* painéis, sidebar */
+  --bg-surface-2: #1C1C1F;   /* linhas em hover, campos */
+  --bg-surface-3: #242428;   /* item pressionado, trilho de barra */
+  --bg-input: #151517;
+
+  /* Bordas */
+  --border-subtle: rgba(255, 255, 255, 0.07);  /* divisores */
+  --border-strong: rgba(255, 255, 255, 0.14);  /* contorno de painel, menu */
+  --border-input: #6B6B75;                     /* ≥ 3:1: o campo precisa ser identificável */
+
+  /* Texto */
+  --text-primary: #F2F2F3;
+  --text-secondary: #A1A1AA;
+  --text-muted: #8A8A93;     /* ajustado de #6E6E77 (falhava AA) */
+  --text-on-brand: #FFFFFF;  /* #F2F2F3 sobre roxo dava 4,46 */
+  --text-on-danger: #FFFFFF;
+
+  /* Marca: roxo pontual (2%) */
+  --brand: #8B3DFF;
+  --brand-hover: #7C3AED;    /* mais escuro: branco continua legível (5,70) */
+  --brand-text: #C4A7FF;     /* roxo como texto sobre fundo escuro */
+  --brand-soft: rgba(139, 61, 255, 0.12);
+
+  /* Progresso: verde (8%) */
+  --progress: #86C57D;
+  --progress-text: #86C57D;
+  --progress-soft: rgba(134, 197, 125, 0.14);
+
+  /* Estados funcionais (fora da conta 90/8/2) */
+  --danger: #F2555A;
+  --danger-soft: rgba(242, 85, 90, 0.12);
+  --danger-solid: #B42318;
+  --danger-solid-hover: #9A1E14;
+  --warning: #E2A336;
+  --warning-soft: rgba(226, 163, 54, 0.12);
+
+  /* Foco por teclado */
+  --focus-ring: #8B3DFF;
+
+  /* Heatmap: do neutro ao verde, sobe em luminância (não depende só de matiz) */
+  --heat-0: #1E1E22;
+  --heat-1: #29452B;
+  --heat-2: #3F6B3C;
+  --heat-3: #5F9A57;
+  --heat-4: #86C57D;
+  --heat-empty-border: rgba(255, 255, 255, 0.05);
+
+  /* Seleção de texto e rolagem */
+  --selection-bg: rgba(139, 61, 255, 0.40);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+
+  /* Sombra: só neutra, só em elementos que flutuam */
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.10);
+  --overlay: rgba(0, 0, 0, 0.5);  /* fundo atrás do modal */
+}
+
+/* ---------- Tema claro ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #F7F6F3;
+  --bg-surface-1: #FFFFFF;
+  --bg-surface-2: #EFECE6;
+  --bg-surface-3: #E5E1D9;
+  --bg-input: #FFFFFF;
+
+  --border-subtle: rgba(24, 24, 27, 0.08);
+  --border-strong: rgba(24, 24, 27, 0.16);
+  --border-input: #817E77;   /* #8C8981 dava 2,96 sobre surface-2 */
+
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #66666E;     /* ajustado de #71717A (falhava sobre o fundo) */
+  --text-on-brand: #FFFFFF;
+  --text-on-danger: #FFFFFF;
+
+  --brand: #6D28D9;
+  --brand-hover: #5B21B6;
+  --brand-text: #6D28D9;
+  --brand-soft: rgba(109, 40, 217, 0.10);
+
+  --progress: #2E7D47;
+  --progress-text: #276B3C;  /* #2E7D47 como texto falhava sobre surface-2 */
+  --progress-soft: rgba(46, 125, 71, 0.12);
+
+  --danger: #C4302B;
+  --danger-soft: rgba(196, 48, 43, 0.10);
+  --danger-solid: #B42318;
+  --danger-solid-hover: #9A1E14;
+  --warning: #8A5A00;
+  --warning-soft: rgba(138, 90, 0, 0.10);
+
+  --focus-ring: #6D28D9;
+
+  --heat-0: #EAE7E1;
+  --heat-1: #B9D6B0;
+  --heat-2: #8DBE84;
+  --heat-3: #4F9858;
+  --heat-4: #2E7D47;
+  --heat-empty-border: rgba(24, 24, 27, 0.06);
+
+  --selection-bg: rgba(109, 40, 217, 0.18);
+  --scrollbar-thumb: rgba(24, 24, 27, 0.18);
+  --scrollbar-thumb-hover: rgba(24, 24, 27, 0.30);
+
+  --shadow-float: 0 12px 32px rgba(24, 24, 27, 0.14), 0 0 0 1px rgba(24, 24, 27, 0.10);
+  --overlay: rgba(24, 24, 27, 0.3);
+}
+
+/* ---------- Tokens que não mudam com o tema ---------- */
+:root {
+  /* Tipografia
+     Aqui ficam só as fontes do sistema, como reserva. A fonte real
+     (arquivos .woff2 locais) é definida em estilos/fontes.css, que
+     carrega depois deste arquivo e sobrescreve estas duas variáveis. */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Escala: tamanho / altura de linha */
+  --fs-11: 11px;  --lh-11: 16px;   /* metadado curto, contador; nunca texto corrido */
+  --fs-12: 12px;  --lh-12: 18px;   /* rótulo, legenda de tabela, tooltip */
+  --fs-13: 13px;  --lh-13: 20px;   /* texto base da interface */
+  --fs-14: 14px;  --lh-14: 21px;   /* texto de leitura (anotações, descrições) */
+  --fs-16: 16px;  --lh-16: 22px;   /* título de painel */
+  --fs-20: 20px;  --lh-20: 26px;   /* título de tela secundária */
+  --fs-26: 26px;  --lh-26: 32px;   /* título de tela */
+  --fs-36: 36px;  --lh-36: 44px;   /* número protagonista */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --tracking-tight: -0.02em;       /* só em 20 px ou mais */
+  --tracking-caps: 0.04em;         /* só em atalhos de teclado (kbd) */
+
+  /* Espaçamento: múltiplos de 4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Raios */
+  --radius-xs: 2px;   /* só marcas pequenas: barras de 2–6 px, célula do heatmap, traços */
+  --radius-round: 50%; /* pontos e marcadores circulares */
+  --radius-sm: 4px;   /* badge, input, checkbox */
+  --radius-md: 6px;   /* botão, linha selecionável, item de menu */
+  --radius-lg: 10px;  /* painel, modal, menu, paleta */
+
+  /* Alturas de controle */
+  --control-sm: 24px;
+  --control-md: 30px;
+  --control-lg: 36px;
+  --row-height: 36px;          /* linha de tabela */
+  --row-height-dense: 30px;
+
+  /* Layout */
+  --sidebar-width: 232px;
+  --sidebar-width-collapsed: 56px;
+  --content-max: 1120px;
+  --side-column: 320px;        /* coluna lateral da tela de skill e de projeto */
+  --coluna-hoje-width: 320px;  /* coluna "Hoje" à direita, em todas as telas */
+  --coluna-hoje-width-collapsed: 40px;
+
+  /* Heatmap */
+  --heat-cell: 11px;
+  --heat-gap: 3px;
+
+  /* Logo: as mesmas cores nos dois temas, para o logo de dentro do app ser
+     igual ao ícone do Windows (scripts/gerar-icone.mjs lê daqui). */
+  --logo-fundo: #0E0E0F;
+  --logo-0: #1E1E22;
+  --logo-1: #29452B;
+  --logo-4: #86C57D;
+
+  /* Movimento: curto, só opacity e transform (D-38) */
+  --duration-fast: 120ms;      /* clique, hover, sair */
+  --duration-base: 160ms;      /* entrar, confirmar */
+  --duration-slow: 280ms;      /* barra que anda, bloco que se desloca */
+  --duration-voo: 460ms;       /* só o logo da abertura indo para a sidebar */
+  --passo-cascata: 30ms;       /* atraso entre um bloco e o de baixo na tela nova */
+  --passo-onda: 6ms;           /* atraso entre uma coluna do heatmap e a seguinte */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.1, 1);
+
+  /* Camadas */
+  --z-sidebar: 10;
+  --z-popover: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-palette: 70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-voo: 0ms;
+    --passo-cascata: 0ms;
+    --passo-onda: 0ms;
+  }
+}

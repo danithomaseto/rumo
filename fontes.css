@@ -1,0 +1,46 @@
+/* =========================================================
+   Rumo v4: fontes empacotadas (nada de CDN)
+
+   IBM Plex Sans + IBM Plex Mono (IBM, SIL OFL 1.1), pesos estáticos.
+   Escolhida pelo Daniel no Bloco B (DECISOES D-12). Licença ao lado
+   dos arquivos, em recursos/fontes/ibm-plex/.
+
+   Só existem os pesos que o design system usa: 400, 500 e 600 na
+   Sans; 400 e 500 na Mono. Um peso novo exige o arquivo dele aqui.
+   ========================================================= */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fontes/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap; /* app local: o arquivo carrega na hora, evita "piscar" a fonte do sistema */
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fontes/IBMPlexSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fontes/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fontes/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fontes/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}

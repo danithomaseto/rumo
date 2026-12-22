@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Conectar Spotify, GitHub e Claude ao Rumo</title>
+<meta name="description" content="Passo a passo das três conexões opcionais do Rumo, com o que cada uma custa e o que sai do seu computador.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conectar Spotify, GitHub e Claude ao Rumo">
+<meta property="og:description" content="Três conexões opcionais, passo a passo, com o custo de cada uma.">
+<!-- capa:inicio -->
+<meta property="og:image" content="https://danithomaseto.github.io/rumo/imagens/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- capa:fim -->
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="partes.css">
+<script src="tema.js"></script>
+<script src="versao.js" defer></script>
+<script src="pagina.js" defer></script>
+<script src="movimento.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo__linha">
+    <a class="topo__marca" href="index.html"><img src="icone.svg" alt="" width="32" height="32">Rumo</a>
+    <nav aria-label="Principal">
+      <a href="index.html#recursos">O que ele faz</a>
+      <a href="conexoes.html" aria-current="page">Conexões</a>
+      <a href="index.html#instalar">Como instalar</a>
+      <a href="index.html#privacidade">Privacidade</a>
+      <a href="index.html#perguntas">Perguntas</a>
+    </nav>
+    <button class="tema" type="button" data-tema aria-label="Trocar entre tema claro e escuro" title="Trocar entre tema claro e escuro"><span class="tema__icone"><svg class="tema__sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="tema__lua" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button>
+    <a class="botao botao--contorno" data-baixar hidden>Baixar</a>
+  </div>
+  <div class="trilha" id="trilha" aria-hidden="true"></div>
+</header>
+
+<main id="conteudo">
+  <section class="guia-abre">
+    <h1>Conectar Spotify, GitHub e Claude</h1>
+    <div>
+      <p>As três conexões são opcionais. O Rumo é grátis e funciona inteiro sem nenhuma delas.</p>
+      <p><strong>Só o GitHub é grátis.</strong> O Spotify pede a assinatura Premium, e o Claude pede uma chave da API, cobrada por uso. Quem cobra são as empresas, não o Rumo.</p>
+      <p>No app, este mesmo passo a passo fica em <strong>Conexões › Como conectar</strong>, na barra lateral.</p>
+    </div>
+  </section>
+
+  <div class="guias">
+<!-- passos:inicio -->
+<section class="guia surge" id="spotify" aria-labelledby="t-spotify">
+  <header class="guia__topo">
+    <h2 id="t-spotify">Spotify</h2>
+    <span class="selo selo--pago">Precisa do Premium (pago)</span>
+  </header>
+  <p>Controlar a música sem sair do Rumo e tocar uma playlist quando o foco começa.</p>
+  <p class="guia__custo">Precisa de uma assinatura Spotify Premium, que é paga. Com a conta grátis não funciona.</p>
+  <ol class="guia__passos">
+    <li>
+      <label><input type="checkbox" id="spotify-1"><span>Entre com a sua conta Premium no painel de desenvolvedor do Spotify e clique em Create app.</span></label>
+      <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Abrir o painel do Spotify</a>
+    </li>
+    <li>
+      <label><input type="checkbox" id="spotify-2"><span>Em App name e App description, escreva Rumo.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="spotify-3"><span>Em Redirect URI, cole este endereço exatamente assim:</span></label>
+      <span class="copiar"><code class="codigo">http://127.0.0.1:43821/callback</code><button type="button" class="copiar__botao" data-copiar="http://127.0.0.1:43821/callback">Copiar</button></span>
+    </li>
+    <li>
+      <label><input type="checkbox" id="spotify-4"><span>Se o painel perguntar qual API você vai usar, marque Web API. Aceite os termos e clique em Save.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="spotify-5"><span>Copie o Client ID que aparece na página do app. O Client secret não é usado: não cole em lugar nenhum.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="spotify-6"><span>No Rumo, clique em Conectar Spotify, cole o Client ID e autorize no navegador.</span></label>
+    </li>
+  </ol>
+  <dl class="guia__dados">
+    <dt>O que vai para o Spotify</dt><dd>Os comandos de música e o que você digitar na busca.</dd>
+    <dt>O que não vai</dt><dd>Nenhum dado do Rumo. A sua senha é digitada só no site do Spotify.</dd>
+    <dt>Sem conectar</dt><dd>O cronômetro, a agenda e os sons do Rumo funcionam igual.</dd>
+  </dl>
+</section>
+<section class="guia surge" id="github" aria-labelledby="t-github">
+  <header class="guia__topo">
+    <h2 id="t-github">GitHub</h2>
+    <span class="selo selo--gratis">Grátis</span>
+  </header>
+  <p>Ver as suas contribuições no heatmap, usar pull requests como evidência e levar repositórios para Projetos.</p>
+  <p class="guia__custo">Grátis: basta uma conta do GitHub.</p>
+  <ol class="guia__passos">
+    <li>
+      <label><input type="checkbox" id="github-1"><span>No GitHub, abra Settings › Developer settings › Personal access tokens › Fine-grained tokens e clique em Generate new token.</span></label>
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Abrir direto na página do token</a>
+    </li>
+    <li>
+      <label><input type="checkbox" id="github-2"><span>Em Token name, escreva Rumo. Em Expiration, escolha a validade: quando ela acabar, é só criar outro.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="github-3"><span>Não marque nenhuma permissão. Todo token já lê o que é público, e o Rumo só usa isso.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="github-4"><span>Clique em Generate token e copie o código que começa com github_pat_. Ele aparece uma vez só.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="github-5"><span>No Rumo, cole o token e clique em Conectar.</span></label>
+    </li>
+  </ol>
+  <dl class="guia__dados">
+    <dt>O que vai para o GitHub</dt><dd>O token, para o GitHub saber de quem são os dados.</dd>
+    <dt>O que não vai</dt><dd>Nenhum dado do Rumo. A conexão só lê: nada é escrito no seu GitHub.</dd>
+    <dt>Sem conectar</dt><dd>O heatmap conta só o que você faz no Rumo.</dd>
+  </dl>
+</section>
+<section class="guia surge" id="claude" aria-labelledby="t-claude">
+  <header class="guia__topo">
+    <h2 id="t-claude">Claude</h2>
+    <span class="selo selo--pago">Precisa de chave da API (paga)</span>
+  </header>
+  <p>Ajudar a separar os requisitos de uma vaga e sugerir skills a partir das suas entregas.</p>
+  <p class="guia__custo">Precisa de uma chave da API do Claude, que é paga: a Anthropic cobra cada uso. A assinatura do claude.ai não substitui a chave: Free e Pro não incluem a API; Max, Ultra e Team dão créditos mensais, que você ativa em Settings › Billing no claude.ai.</p>
+  <ol class="guia__passos">
+    <li>
+      <label><input type="checkbox" id="claude-1"><span>Crie uma conta no Claude Console. Ela é separada da conta do claude.ai.</span></label>
+      <a href="https://platform.claude.com/" target="_blank" rel="noopener noreferrer">Abrir o Claude Console</a>
+    </li>
+    <li>
+      <label><input type="checkbox" id="claude-2"><span>Em Billing, coloque créditos. Sem crédito, a chave existe mas não responde.</span></label>
+      <a href="https://platform.claude.com/spending/billing" target="_blank" rel="noopener noreferrer">Abrir a página Billing</a>
+    </li>
+    <li>
+      <label><input type="checkbox" id="claude-3"><span>Em API keys, clique em Create key. Se a janela oferecer outras formas de conectar, clique em Somewhere else.</span></label>
+      <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener noreferrer">Abrir a página API keys</a>
+    </li>
+    <li>
+      <label><input type="checkbox" id="claude-4"><span>Dê o nome Rumo, escolha a validade, o seu nome em Linked account e um workspace em Scope (não Organization).</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="claude-5"><span>Copie a chave que começa com sk-ant-. Ela aparece uma vez só.</span></label>
+    </li>
+    <li>
+      <label><input type="checkbox" id="claude-6"><span>No Rumo, cole a chave e clique em Guardar chave.</span></label>
+    </li>
+  </ol>
+  <dl class="guia__dados">
+    <dt>O que vai para o Claude</dt><dd>Só o texto que aparece na tela de envio, e só quando você clica em Enviar ao Claude.</dd>
+    <dt>O que não vai</dt><dd>Níveis, metas, evidências, salários, histórico, seu nome e seu e-mail.</dd>
+    <dt>Sem conectar</dt><dd>O Rumo lê a vaga sozinho, com um dicionário local, de graça e sem internet.</dd>
+  </dl>
+</section>
+<!-- passos:fim -->
+  </div>
+  <p class="guias__nota">Marque os passos que já fez: a marcação fica só neste navegador. Os nomes dos botões foram conferidos em 21/12/2026 na documentação de cada empresa e podem mudar.</p>
+</main>
+
+<footer class="rodape">
+  <div>
+    <p class="rodape__autor">Feito por Daniel Thomaseto</p>
+    <p><a href="https://www.instagram.com/danithomaseto" target="_blank" rel="noopener noreferrer">Instagram: @danithomaseto</a></p>
+  </div>
+  <p>Usa Electron, whisper.cpp, ícones Lucide e a fonte IBM Plex. Spotify, GitHub e Claude são marcas das suas empresas, sem ligação com o Rumo.</p>
+</footer>
+</body>
+</html>

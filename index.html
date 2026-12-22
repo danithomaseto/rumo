@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Rumo: veja o que falta para a vaga que você quer</title>
+<meta name="description" content="App grátis para Windows que compara o que você sabe com o que a vaga pede e ajuda a organizar o estudo. Os dados ficam no seu computador.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rumo">
+<meta property="og:description" content="Compare o que você sabe com o que a vaga pede. App grátis para Windows.">
+<!-- capa:inicio -->
+<meta property="og:image" content="https://danithomaseto.github.io/rumo/imagens/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- capa:fim -->
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="partes.css">
+<script src="tema.js"></script>
+<script src="versao.js" defer></script>
+<script src="contas.js" defer></script>
+<script src="pagina.js" defer></script>
+<script src="movimento.js" defer></script>
+<script src="demonstracao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo__linha">
+    <a class="topo__marca" href="index.html"><img src="icone.svg" alt="" width="32" height="32">Rumo</a>
+    <nav aria-label="Principal">
+      <a href="#recursos">O que ele faz</a>
+      <a href="conexoes.html">Conexões</a>
+      <a href="#instalar">Como instalar</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <button class="tema" type="button" data-tema aria-label="Trocar entre tema claro e escuro" title="Trocar entre tema claro e escuro"><span class="tema__icone"><svg class="tema__sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="tema__lua" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button>
+    <a class="botao botao--contorno" data-baixar hidden>Baixar</a>
+  </div>
+  <div class="trilha" id="trilha" aria-hidden="true"></div>
+</header>
+
+<main id="conteudo">
+  <section class="abre">
+    <div class="abre__texto">
+      <h1>Veja o que falta para a vaga que você quer</h1>
+      <p>O Rumo compara o que você sabe com o que a vaga pede, mostra onde está a lacuna e ajuda a encaixar o estudo na semana.</p>
+      <div class="baixar">
+        <a class="botao" id="baixar" aria-disabled="true">Download em breve</a>
+        <p class="baixar__dados" id="dados-versao">Grátis, para Windows 10 ou 11 de 64 bits</p>
+      </div>
+      <p class="aviso" id="aviso-sistema" role="note" hidden></p>
+    </div>
+    <figure class="foto abre__foto">
+      <picture>
+        <source srcset="imagens/painel-light.webp" media="(prefers-color-scheme: light)">
+        <img src="imagens/painel-dark.webp" width="2880" height="1800" alt="Painel do Rumo: o progresso na meta, as contribuições do ano e as skills que mais faltam para a vaga.">
+      </picture>
+    </figure>
+  </section>
+
+  <section class="ano" aria-label="Como o Rumo mostra o seu ano">
+    <div class="ano__grade" id="ano" aria-hidden="true"></div>
+    <div class="ano__legenda">
+      <p>Cada quadrado é um dia. Quanto mais você avança, mais verde ele fica.</p>
+      <p class="ano__escala" aria-hidden="true">menos <i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i> mais</p>
+    </div>
+  </section>
+
+  <section class="dupla dupla--demo" id="recursos">
+    <div class="dupla__texto surge">
+      <h2>Marque o que você sabe e veja o que falta</h2>
+      <p>Cada skill é dividida em tópicos, de Iniciante a Especialista. O Rumo já vem com 41 skills e 272 tópicos. Você muda, tira e cria os seus.</p>
+      <div class="demo" id="demo" hidden></div>
+    </div>
+    <figure class="foto surge">
+      <picture>
+        <source srcset="imagens/skill-light.webp" media="(prefers-color-scheme: light)">
+        <img src="imagens/skill-dark.webp" width="2880" height="1800" loading="lazy" alt="Página da skill Node.js, com a lista de tópicos e o nível marcado em cada um.">
+      </picture>
+      <figcaption>As telas desta página usam dados de exemplo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="par">
+    <article class="surge">
+      <figure class="foto">
+        <picture>
+          <source srcset="imagens/agenda-light.webp" media="(prefers-color-scheme: light)">
+          <img src="imagens/agenda-dark.webp" width="2880" height="1800" loading="lazy" alt="Agenda da semana com reuniões, aulas e sessões de estudo coloridas.">
+        </picture>
+      </figure>
+      <h2>O estudo dentro da sua semana</h2>
+      <p>Marque compromissos, aulas e sessões de estudo, cada um com a sua cor. Com o tempo que você tem por semana, o Rumo sugere o que estudar primeiro, começando pela maior lacuna.</p>
+    </article>
+    <article class="surge">
+      <figure class="foto">
+        <picture>
+          <source srcset="imagens/estudo-light.webp" media="(prefers-color-scheme: light)">
+          <img src="imagens/estudo-dark.webp" width="2880" height="1800" loading="lazy" alt="Tela Estudo com o cronômetro rodando.">
+        </picture>
+      </figure>
+      <h2>Um cronômetro que guarda o histórico</h2>
+      <p>Pomodoro, 50/10, Flowtime e outros quatro métodos. Cada foco fica ligado à skill que você estudou e entra nas contribuições do ano. As perguntas que você escrever voltam na hora de revisar.</p>
+    </article>
+  </section>
+
+  <section class="mais" aria-labelledby="t-mais">
+    <h2 id="t-mais">Também vem com</h2>
+    <ul>
+      <li class="surge"><h3>Leitura de vaga</h3><p>Cole o texto do anúncio. O Rumo sugere quais skills ele cobra, e você confere antes de salvar.</p></li>
+      <li class="surge"><h3>Evidências</h3><p>Ligue certificados, links, projetos e arquivos ao tópico que eles comprovam.</p></li>
+      <li class="surge"><h3>Trajetória</h3><p>Cargos, entregas e formação num lugar só, com as skills que cada entrega usou.</p></li>
+      <li class="surge"><h3>Revisão semanal</h3><p>O que avançou, quanto você estudou e quais serão os três focos da próxima semana.</p></li>
+      <li class="surge"><h3>Relatórios em PDF</h3><p>A matriz de skills e um resumo para levar a uma entrevista ou conversa.</p></li>
+      <li class="surge"><h3>Busca rápida</h3><p>Ctrl + K acha qualquer skill, tópico, curso ou projeto e abre qualquer tela.</p></li>
+      <li class="surge"><h3>Cópias de segurança</h3><p>O Rumo guarda versões anteriores dos seus dados, e você volta para uma delas quando quiser.</p></li>
+      <li class="surge"><h3>Ditado por voz, opcional</h3><p>A fala vira texto no próprio computador. É grátis e baixado à parte, só se você quiser: 190 MB.</p></li>
+    </ul>
+  </section>
+
+  <section class="faixa" id="conexoes" aria-labelledby="t-conexoes">
+    <div class="faixa__topo surge">
+      <h2 id="t-conexoes">Spotify, GitHub e Claude, só se você quiser</h2>
+      <p>O Rumo é grátis e funciona inteiro sem nenhum dos três. Dois deles dependem de um serviço pago, cobrado pela empresa de cada um, não pelo Rumo.</p>
+    </div>
+    <div class="conexoes">
+<!-- cartoes:inicio -->
+<article class="conexao surge">
+  <h3>Spotify</h3>
+  <span class="selo selo--pago">Precisa do Premium (pago)</span>
+  <p>Controlar a música sem sair do Rumo e tocar uma playlist quando o foco começa.</p>
+  <p class="conexao__custo">Precisa de uma assinatura Spotify Premium, que é paga. Com a conta grátis não funciona.</p>
+  <p class="conexao__sem"><strong>Sem conectar:</strong> O cronômetro, a agenda e os sons do Rumo funcionam igual.</p>
+  <a class="seta" href="conexoes.html#spotify">Ver o passo a passo do Spotify</a>
+</article>
+<article class="conexao surge">
+  <h3>GitHub</h3>
+  <span class="selo selo--gratis">Grátis</span>
+  <p>Ver as suas contribuições no heatmap, usar pull requests como evidência e levar repositórios para Projetos.</p>
+  <p class="conexao__custo">Grátis: basta uma conta do GitHub.</p>
+  <p class="conexao__sem"><strong>Sem conectar:</strong> O heatmap conta só o que você faz no Rumo.</p>
+  <a class="seta" href="conexoes.html#github">Ver o passo a passo do GitHub</a>
+</article>
+<article class="conexao surge">
+  <h3>Claude</h3>
+  <span class="selo selo--pago">Precisa de chave da API (paga)</span>
+  <p>Ajudar a separar os requisitos de uma vaga e sugerir skills a partir das suas entregas.</p>
+  <p class="conexao__custo">Precisa de uma chave da API do Claude, que é paga: a Anthropic cobra cada uso. A assinatura do claude.ai não substitui a chave: Free e Pro não incluem a API; Max, Ultra e Team dão créditos mensais, que você ativa em Settings › Billing no claude.ai.</p>
+  <p class="conexao__sem"><strong>Sem conectar:</strong> O Rumo lê a vaga sozinho, com um dicionário local, de graça e sem internet.</p>
+  <a class="seta" href="conexoes.html#claude">Ver o passo a passo do Claude</a>
+</article>
+<!-- cartoes:fim -->
+    </div>
+  </section>
+
+  <section class="faixa" id="instalar" aria-labelledby="t-instalar">
+    <h2 id="t-instalar">Como instalar</h2>
+    <ol class="instalar">
+      <li class="surge">
+        <h3>Baixe e abra o instalador</h3>
+        <p>O arquivo se chama <span class="codigo">Rumo-Setup.exe</span>. Se o navegador avisar que ele não é comum, escolha <strong>Manter</strong>. Se o instalador perguntar para quem instalar, escolha <strong>Apenas para mim</strong>: assim não precisa de senha de administrador.</p>
+      </li>
+      <li class="surge">
+        <h3>Passe pelo aviso do Windows</h3>
+        <p>Pode aparecer "O Windows protegeu o computador". Clique em <strong>Mais informações</strong> e em <strong>Executar assim mesmo</strong>. O aviso existe porque o instalador não tem assinatura digital, que é paga.</p>
+      </li>
+      <li class="surge">
+        <h3>Escolha a pasta dos seus dados</h3>
+        <p>Pode ser qualquer pasta. Se for uma do OneDrive, os mesmos dados aparecem nos seus outros computadores.</p>
+      </li>
+      <li class="surge">
+        <h3>Diga que vaga você quer</h3>
+        <p>O cargo e o nível bastam para começar. O Rumo traz uma lista de skills pronta, se você quiser, e o resto você ajusta aos poucos.</p>
+      </li>
+    </ol>
+    <details class="conferir" id="conferir" hidden>
+      <summary>Quer ter certeza de que o arquivo é o original?</summary>
+      <p>Abra o PowerShell na pasta do download, rode o comando e compare com o código abaixo.</p>
+      <pre class="codigo">Get-FileHash .\Rumo-Setup.exe</pre>
+      <p class="conferir__sha codigo" id="sha"></p>
+    </details>
+  </section>
+
+  <div class="lado-a-lado">
+    <section id="privacidade" aria-labelledby="t-privacidade">
+      <h2 id="t-privacidade">O que sai do seu computador</h2>
+      <p>Nada, até você conectar alguma conta. Não há cadastro, e quem fez o Rumo não recebe os seus dados.</p>
+      <dl class="sai">
+        <div><dt>Suas skills, metas e anotações</dt><dd>Ficam em arquivos na pasta que você escolher.</dd></div>
+        <div><dt>Ditado por voz</dt><dd>O áudio não sai do computador. Só o download do modelo usa a internet, uma vez.</dd></div>
+        <div><dt>Spotify (com Premium) e GitHub</dt><dd>Só se você conectar. Antes, uma tela mostra o que vai e o que volta.</dd></div>
+        <div><dt>Claude (com chave da API paga)</dt><dd>Só com a sua própria chave. Você vê o texto exato antes de cada envio.</dd></div>
+      </dl>
+    </section>
+    <section id="perguntas" aria-labelledby="t-perguntas">
+      <h2 id="t-perguntas">Perguntas</h2>
+      <details open><summary>É grátis mesmo?</summary><p>O Rumo, sim, inteiro. Só duas conexões opcionais dependem de serviços pagos de outras empresas: o Spotify precisa da assinatura Premium, e o Claude precisa de uma chave da API, cobrada por uso.</p></details>
+      <details><summary>Funciona no Mac, no Linux ou no celular?</summary><p>Não. O Rumo é só para Windows 10 ou 11 de 64 bits.</p></details>
+      <details><summary>Preciso de internet?</summary><p>Só para baixar o Rumo e, se quiser, o ditado por voz. Depois ele funciona sem conexão. Spotify, GitHub e Claude precisam dela.</p></details>
+      <details><summary>Como atualizo?</summary><p>Baixe o instalador novo nesta página e instale por cima. Seus dados continuam na mesma pasta.</p></details>
+      <details><summary>Se eu desinstalar, perco meus dados?</summary><p>Não. Eles ficam na pasta que você escolheu. Para apagar tudo, apague a pasta <span class="codigo">Rumo</span> dentro dela.</p></details>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div>
+    <p class="rodape__autor">Feito por Daniel Thomaseto</p>
+    <p><a href="https://www.instagram.com/danithomaseto" target="_blank" rel="noopener noreferrer">Instagram: @danithomaseto</a></p>
+  </div>
+  <p>Usa Electron, whisper.cpp, ícones Lucide e a fonte IBM Plex. Spotify, GitHub e Claude são marcas das suas empresas, sem ligação com o Rumo.</p>
+</footer>
+</body>
+</html>
