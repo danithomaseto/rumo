@@ -1,7 +1,7 @@
 // Gerado por scripts/preparar-site.mjs. Não edite à mão.
 window.RUMO = {
-  "versao": "4.0.0",
+  "versao": "4.0.1",
   "url": "https://github.com/danithomaseto/rumo/releases/latest/download/Rumo-Setup.exe",
   "tamanhoMB": 117,
-  "sha256": "22df43aca827f28790ef3de987dc8ccc2552f759b677ba84df46abbf77bcba69"
+  "sha256": "2290ef6fbd632e174ec390c39193056807624d7e8168cd857addf5a4756f5083"
 };
